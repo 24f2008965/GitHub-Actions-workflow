@@ -1,0 +1,24 @@
+name: Cache Demo
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache-demo
+          key: cache-9e6544d
+
+      - name: prime-cache-9e6544d
+        run: |
+          echo "Cache hit? -> ${{ steps.cache-step.outputs.cache-hit }}"
+          mkdir -p ~/.cache-demo
+          echo "Saved on $(date)" > ~/.cache-demo/file.txt
